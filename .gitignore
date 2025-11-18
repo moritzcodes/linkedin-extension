@@ -1,0 +1,39 @@
+# Chrome Extension
+
+*.crx
+
+*.pem
+
+ 
+
+# Icons (until generated)
+
+icons/*.png
+
+ 
+
+# OS Files
+
+.DS_Store
+
+Thumbs.db
+
+ 
+
+# IDE
+
+.vscode/
+
+.idea/
+
+*.swp
+
+*.swo
+
+*~
+
+ 
+
+# Logs
+
+*.log

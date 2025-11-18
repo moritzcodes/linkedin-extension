@@ -1,0 +1,127 @@
+/* LinkedIn Focus Mode - Additional Styles */
+
+ 
+
+/* Ensure clean layout when blocker is active */
+
+body.linkedin-focus-mode {
+
+    overflow-x: hidden;
+  
+  }
+  
+   
+  
+  /* Focus message overlay (optional) */
+  
+  .focus-mode-banner {
+  
+    position: fixed;
+  
+    bottom: 20px;
+  
+    right: 20px;
+  
+    background: #0a66c2;
+  
+    color: white;
+  
+    padding: 12px 20px;
+  
+    border-radius: 8px;
+  
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+    z-index: 10000;
+  
+    font-family: -apple-system, system-ui, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Fira Sans', Ubuntu, Oxygen, 'Oxygen Sans', Cantarell, 'Droid Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Lucida Grande', Helvetica, Arial, sans-serif;
+  
+    font-size: 14px;
+  
+    font-weight: 500;
+  
+    display: none;
+  
+  }
+  
+   
+  
+  .focus-mode-banner.active {
+  
+    display: block;
+  
+    animation: slideIn 0.3s ease-out;
+  
+  }
+  
+   
+  
+  @keyframes slideIn {
+  
+    from {
+  
+      transform: translateX(400px);
+  
+      opacity: 0;
+  
+    }
+  
+    to {
+  
+      transform: translateX(0);
+  
+      opacity: 1;
+  
+    }
+  
+  }
+  
+   
+  
+  /* Smooth transitions when elements are hidden */
+  
+  * {
+  
+    transition: opacity 0.2s ease-in-out;
+  
+  }
+  
+   
+  
+  /* Ensure messaging window stays visible */
+  
+  .msg-overlay-list-bubble,
+  
+  .msg-overlay-conversation-bubble {
+  
+    display: flex !important;
+  
+    visibility: visible !important;
+  
+    opacity: 1 !important;
+  
+  }
+  
+   
+  
+  /* Keep search bar visible */
+  
+  .search-global-typeahead {
+  
+    display: flex !important;
+  
+  }
+  
+   
+  
+  /* Ensure top navigation is always visible */
+  
+  header.global-nav,
+  
+  nav.global-nav__nav {
+  
+    display: flex !important;
+  
+    visibility: visible !important;
+  
+  }

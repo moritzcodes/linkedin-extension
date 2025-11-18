@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Generate Extension Icons</title>
+
+  <style>
+
+    body {
+
+      font-family: Arial, sans-serif;
+
+      padding: 40px;
+
+      text-align: center;
+
+      background: #f0f0f0;
+
+    }
+
+    .container {
+
+      max-width: 600px;
+
+      margin: 0 auto;
+
+      background: white;
+
+      padding: 30px;
+
+      border-radius: 10px;
+
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+
+    }
+
+    h1 {
+
+      color: #0a66c2;
+
+    }
+
+    .icons {
+
+      display: flex;
+
+      gap: 20px;
+
+      justify-content: center;
+
+      margin: 30px 0;
+
+      flex-wrap: wrap;
+
+    }
+
+    .icon-box {
+
+      text-align: center;
+
+    }
+
+    canvas {
+
+      border: 1px solid #ddd;
+
+      border-radius: 4px;
+
+    }
+
+    button {
+
+      background: #0a66c2;
+
+      color: white;
+
+      border: none;
+
+      padding: 10px 20px;
+
+      border-radius: 5px;
+
+      cursor: pointer;
+
+      margin: 5px;
+
+      font-size: 14px;
+
+    }
+
+    button:hover {
+
+      background: #004182;
+
+    }
+
+    .instructions {
+
+      text-align: left;
+
+      background: #f9f9f9;
+
+      padding: 20px;
+
+      border-radius: 5px;
+
+      margin-top: 20px;
+
+    }
+
+    .instructions ol {
+
+      margin-left: 20px;
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>LinkedIn Focus Mode - Icon Generator</h1>
+
+    <p>Click the buttons below to download the extension icons</p>
+
+ 
+
+    <div class="icons">
+
+      <div class="icon-box">
+
+        <canvas id="icon16" width="16" height="16"></canvas>
+
+        <br>
+
+        <button onclick="downloadIcon(16)">Download 16x16</button>
+
+      </div>
+
+      <div class="icon-box">
+
+        <canvas id="icon32" width="32" height="32"></canvas>
+
+        <br>
+
+        <button onclick="downloadIcon(32)">Download 32x32</button>
+
+      </div>
+
+      <div class="icon-box">
+
+        <canvas id="icon48" width="48" height="48"></canvas>
+
+        <br>
+
+        <button onclick="downloadIcon(48)">Download 48x48</button>
+
+      </div>
+
+      <div class="icon-box">
+
+        <canvas id="icon128" width="128" height="128"></canvas>
+
+        <br>
+
+        <button onclick="downloadIcon(128)">Download 128x128</button>
+
+      </div>
+
+    </div>
+
+ 
+
+    <button onclick="downloadAll()" style="background: #28a745; font-size: 16px; padding: 12px 24px;">
+
+      Download All Icons
+
+    </button>
+
+ 
+
+    <div class="instructions">
+
+      <h3>Instructions:</h3>
+
+      <ol>
+
+        <li>Click "Download All Icons" or download each icon individually</li>
+
+        <li>Save the icons in the <code>icons/</code> folder of the extension</li>
+
+        <li>Make sure the filenames are: icon16.png, icon32.png, icon48.png, icon128.png</li>
+
+        <li>Load the extension in Chrome (see README.md for instructions)</li>
+
+      </ol>
+
+    </div>
+
+  </div>
+
+ 
+
+  <script>
+
+    function drawIcon(size) {
+
+      const canvas = document.getElementById('icon' + size);
+
+      const ctx = canvas.getContext('2d');
+
+ 
+
+      // Background
+
+      ctx.fillStyle = '#0a66c2';
+
+      ctx.fillRect(0, 0, size, size);
+
+ 
+
+      // Draw a shield/focus symbol
+
+      const scale = size / 128;
+
+ 
+
+      // White shield shape
+
+      ctx.fillStyle = 'white';
+
+      ctx.beginPath();
+
+ 
+
+      const centerX = size / 2;
+
+      const centerY = size / 2;
+
+      const shieldWidth = size * 0.5;
+
+      const shieldHeight = size * 0.6;
+
+ 
+
+      // Shield outline
+
+      ctx.moveTo(centerX, centerY - shieldHeight/2);
+
+      ctx.lineTo(centerX + shieldWidth/2, centerY - shieldHeight/3);
+
+      ctx.lineTo(centerX + shieldWidth/2, centerY + shieldHeight/4);
+
+      ctx.lineTo(centerX, centerY + shieldHeight/2);
+
+      ctx.lineTo(centerX - shieldWidth/2, centerY + shieldHeight/4);
+
+      ctx.lineTo(centerX - shieldWidth/2, centerY - shieldHeight/3);
+
+      ctx.closePath();
+
+      ctx.fill();
+
+ 
+
+      // Draw "F" for Focus
+
+      ctx.fillStyle = '#0a66c2';
+
+      ctx.font = 'bold ' + (size * 0.4) + 'px Arial';
+
+      ctx.textAlign = 'center';
+
+      ctx.textBaseline = 'middle';
+
+      ctx.fillText('F', centerX, centerY);
+
+    }
+
+ 
+
+    // Draw all icons on load
+
+    [16, 32, 48, 128].forEach(size => drawIcon(size));
+
+ 
+
+    function downloadIcon(size) {
+
+      const canvas = document.getElementById('icon' + size);
+
+      const url = canvas.toDataURL('image/png');
+
+      const link = document.createElement('a');
+
+      link.download = 'icon' + size + '.png';
+
+      link.href = url;
+
+      link.click();
+
+    }
+
+ 
+
+    function downloadAll() {
+
+      [16, 32, 48, 128].forEach((size, index) => {
+
+        setTimeout(() => downloadIcon(size), index * 200);
+
+      });
+
+    }
+
+  </script>
+
+</body>
+
+</html>
